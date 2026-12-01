@@ -1,0 +1,35 @@
+# =====================================================
+# Unreal Engine 5 Standard .gitignore (Maze_Chase)
+# =====================================================
+
+# Build & Intermediate caches
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+Build/
+
+# IDE & OS temporary files
+.vs/
+.vscode/
+.idea/
+*.sln
+*.suo
+*.opensdf
+*.sdf
+*.VC.db
+*.VC.opendb
+*.xcodeproj
+*.xcworkspace
+*.code-workspace
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Crash dumps & logs
+*.log
+*.dmp
+*.tmp
+*.bak
+*.swp
+*~
