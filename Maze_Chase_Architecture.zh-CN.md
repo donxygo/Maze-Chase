@@ -574,3 +574,10 @@ UE5 的 `.uasset` / `.umap` 为二进制文件，无法自动文本合并。并�
 - **第三方资产署名**：Stay Retro，[Ancient Greek Throne Room – Stylized 3D Environment Pack 免费试用包](https://stay-retro.itch.io/ancient-greek-throne-room-stylized-3d-environment-pack)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。使用了挂旗、闭合宝箱和 Trim Sheet 3 贴图。模型在关卡中重新摆放和缩放，贴图用于新建的 Unreal 材质。其余网格复用项目既有资源。
 - **Editor 检查方法**：打开 `L_Maze`，展开 `Maze/StylizedEnvironment`，等待导航完成后 Play。通过 `VisualInstances` 编辑归组美术。不得删除隐藏的原碰撞几何；以后调整布局时须同步移动碰撞与美术实例。
 
+### 5.7 角色 02 — 爱琴灵狐斥候
+
+- `Content/Maze/Characters/02_WindFox/` 按 `Meshes`、`Materials`、`Animations`、`Blueprints` 存放资产。`BP_Warden_WindFox` 继承 `BP_MazeCharacter`，挂载继承自 `BPC_PrimarySkillBase` 的 `BPC_Skill_WindDash`。
+- 普通步行使用 Meshy 的 `Walking`，攻击蒙太奇 `AM_Fox_WindDash` 使用去除骨盆水平位移的 `slide_light`。待机、跑步、冲刺、跳跃和下蹲使用灵狐骨骼。攻击特效与倒地动作留待后续阶段。
+- 玩家和 AI 共用 `RequestAttackAtLocation`。风之突进在 0.40 秒内通过角色胶囊体执行扫掠位移，基础距离 380 cm，冷却 0.95 秒。成长会增加突进距离及命中半径，上限分别为 700 cm 和 130 cm。技能沿实际移动路径搜寻角色，再通过已有的防穿墙、追猎和野怪接口结算。
+- `L_Maze` 实景测试中，空地实测 380 cm，撞墙提前停止，1.12 倍成长实测 425.6 cm。已验证合法追猎目标淘汰、非目标存活、野怪发放经验，以及基础角色继承后的模型、蒙太奇和位移。盘羊可以继承突进，但其现有 `MorphMeshRef` 为空，继承时外观仍是盘羊。
+- 本地审阅可使用 `Saved/Review` 下的入口，在该编辑器会话临时以灵狐出场。常规对局的正式槽位由主干联调挂接。
