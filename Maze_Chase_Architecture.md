@@ -426,3 +426,7 @@ Do **not** delete, rename, or alter the Tags/settings of these logical Actors du
 - The alternate cast and death animation are retained in the source FBX. This pass prepares assets for the character and skill Blueprints.
 - `BP_Warden_AstrolabeHerald` uses `ABP_AstrolabeHerald` and `BS_Herald_Locomotion` for standard movement. The Solar Beam component plays the cast montage and releases after 0.20 s with a 1.15 s cooldown. A WorldStatic line trace clips a base 560 cm beam to the first blocker. A sphere sweep with a base radius of 55 cm gathers pawns, and the shared chase rules and line-of-sight check resolve valid hits.
 - The branch preview uses Herald for the player, WindFox for slot 2, and Ram Colossus for slots 3 and 4. Both class lookups in `SpawnOrPlaceAtTag` now read the actual slot index.
+
+### 5.9 Warden model scale
+
+- The Ram, WindFox and Herald Blueprints set the visible `Mesh` scale to `1.2` on all axes. The local Z offset is calibrated from the capsule base. The actor scale, movement capsule and orthographic framing retain their existing settings.
