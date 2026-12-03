@@ -591,3 +591,5 @@ UE5 的 `.uasset` / `.umap` 为二进制文件，无法自动文本合并。并�
 - 角色模型和 66 骨骼的骨架按厘米导入 `Content/Maze/Characters/03_AstrolabeHerald/Meshes/`。`MI_Herald_LC` 将 Meshy 底色贴图接入共享的 Ligne Claire 材质。
 - 导入待机 Idle_9、步行 Walking、跑步 Running、前倾冲刺 Lean_Forward_Sprint_inplace、跳跃 Regular_Jump、下蹲移动 Cautious_Crouch_Walk_Forward_inplace 和主施法 mage_soell_cast_3。主施法生成 `AS_Herald_SolarCast` 与 `AM_Herald_SolarCast`，总长约 0.667 秒，源动作第 31 帧对应 0.20 秒的推掌。
 - 备用施法与倒地动作保存在原始 FBX 中。这轮交付供角色蓝图与技能蓝图使用的素材。
+- `BP_Warden_AstrolabeHerald` 使用 `ABP_AstrolabeHerald` 和 `BS_Herald_Locomotion` 接入基础移动。日耀光束播放施法蒙太奇，前摇 0.20 秒，冷却 1.15 秒。基础射程 560 cm，由 WorldStatic 射线截断，基础命中半径为 55 cm。候选目标沿实际射程扫掠，再由共享遮挡与追猎规则结算。
+- 分支试玩阵容为玩家圣使、二号灵狐、三四号盘羊。`SpawnOrPlaceAtTag` 的两条角色类查找路径都读取实际槽号。
