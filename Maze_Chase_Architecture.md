@@ -1,4 +1,4 @@
-﻿# Maze_Chase Core Architecture Document
+# Maze_Chase Core Architecture Document
 
 > [English](./Maze_Chase_Architecture.md) | [中文](./Maze_Chase_Architecture.zh-CN.md)
 >
@@ -416,3 +416,4 @@ Do **not** delete, rename, or alter the Tags/settings of these logical Actors du
 - For review, open the original `Maze_Chase.uproject` while on `feat/wardens` and press Play. This branch sets the GameMode player pawn to Fox for review. The mesh and all seven clips use centimeter-scaled FBX transforms. The 170 cm imported height, shared skeletal-mesh material usage, and spawn visibility were checked in a rendered `L_Maze` PIE session.
 - The Wind Dash presentation lives in `02_WindFox/VFX/`. `BP_VFX_FoxWindMark` renders four shapes through `M_VFX_FoxWind`: opening ring, leading crescents, short trails, and fading stop fragments. The material exposes the ink, wind, and foam colors.
 - The skill sends visual updates when it starts, after each resolved capsule sweep, and when it stops. The trail is sampled from traveled positions and each mark expires on its own lifetime. On a wall hit, the leading crescent is removed immediately and the residual fragments dissolve at the stop position.
+- The leading crescents now crest in the first tenth of a second. A subdivided wind surface lets the material lift both wings in world space. As the leading flash folds back, the trail strips lift, separate, and break up at different rates.
