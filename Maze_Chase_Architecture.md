@@ -430,3 +430,8 @@ Do **not** delete, rename, or alter the Tags/settings of these logical Actors du
 ### 5.9 Warden model scale
 
 - The Ram, WindFox and Herald Blueprints set the visible `Mesh` scale to `1.2` on all axes. The local Z offset is calibrated from the capsule base. The actor scale, movement capsule and orthographic framing retain their existing settings.
+
+### 5.10 Solar Beam visuals and skill growth
+
+- `BP_VFX_HeraldSolarMark` and `M_VFX_HeraldSolar` live under `Content/Maze/Characters/03_AstrolabeHerald/VFX/`. The component cues the collapsing astrolabe when it starts the 0.20 s timer. After the WorldStatic trace it passes the final endpoints and wall normal to the visual graph before resolving targets. Two crossed beam planes, a ground afterglow, and a wall-normal fan use the same timed emissive material. All effect actors have finite lifetimes and their meshes use `NoCollision`.
+- Both skills use the current six-level `BPC_GrowthProgress` scale of `1.00 / 1.12 / 1.28 / 1.50 / 1.80 / 2.20`. Wind Dash distance and sweep radius are `min(380 × GrowthScale, 700)` and `min(70 × GrowthScale, 130)` cm. Its trail records resolved movement. Solar Beam range and sweep radius are `560 × GrowthScale` and `55 × sqrt(GrowthScale)` cm. The material spans the resolved range; the charge astrolabe scales by `sqrt(GrowthScale)`.

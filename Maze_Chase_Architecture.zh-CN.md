@@ -597,3 +597,8 @@ UE5 的 `.uasset` / `.umap` 为二进制文件，无法自动文本合并。并�
 ### 5.9 参赛角色模型显示比例
 
 - 盘羊、灵狐和圣使在各自蓝图中将可见 `Mesh` 的三轴缩放设为 `1.2`，以碰撞胶囊底部为基准校正模型的 Z 偏移。Actor 缩放、移动胶囊和正交镜头构图沿用原设置。
+
+### 5.10 圣使光束特效与技能成长
+
+- `BP_VFX_HeraldSolarMark` 和 `M_VFX_HeraldSolar` 位于 `Content/Maze/Characters/03_AstrolabeHerald/VFX/`。技能启动 0.20 秒前摇时生成收拢的日晷。WorldStatic 检测完成后，在判定目标前把最终起点、终点和墙面法线交给视觉函数。交叉光束平面、贴地余光与沿墙面法线朝通道散开的碎片共用定时自发光材质。特效使用无碰撞网格并自动销毁。
+- 两个技能都读取当前六级 `BPC_GrowthProgress` 曲线 `1.00 / 1.12 / 1.28 / 1.50 / 1.80 / 2.20`。灵狐突进距离为 `min(380 × GrowthScale, 700)` cm，扫掠半径为 `min(70 × GrowthScale, 130)` cm，拖尾跟随实际经过的路线。圣使基础射程为 `560 × GrowthScale` cm，扫掠半径为 `55 × sqrt(GrowthScale)` cm。光束长度使用墙体截断后的实际射程，蓄光日晷随 `sqrt(GrowthScale)` 放大。
