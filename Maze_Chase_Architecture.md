@@ -418,3 +418,9 @@ Do **not** delete, rename, or alter the Tags/settings of these logical Actors du
 - The skill sends visual updates when it starts, after each resolved capsule sweep, and when it stops. The trail is sampled from traveled positions and each mark expires on its own lifetime. On a wall hit, the leading crescent is removed immediately and the residual fragments dissolve at the stop position.
 - The leading crescents now crest in the first tenth of a second. A subdivided wind surface lets the material lift both wings in world space. As the leading flash folds back, the trail strips lift, separate, and break up at different rates.
 - Wind-Fox Silhouette gives the first beat of Wind Dash a raised folded fox mask. An asymmetric ear silhouette, a short bright rim, and three glints peak at launch. The separable folds resolve into the high and low wind strips as they fade. These timings use the same material clock as the earlier wind marks.
+
+### 5.8 Character 03 — Astrolabe Herald asset import
+
+- The 66-bone, centimeter-scaled mesh and skeleton are under `Content/Maze/Characters/03_AstrolabeHerald/Meshes/`. The `MI_Herald_LC` material instance binds the Meshy base color to the shared Ligne Claire material.
+- The seven imported clips are Idle_9, Walking, Running, Lean_Forward_Sprint_inplace, Regular_Jump, Cautious_Crouch_Walk_Forward_inplace, and mage_soell_cast_3. The cast is retimed into `AS_Herald_SolarCast` and `AM_Herald_SolarCast` (0.667 s), with source frame 31 at 0.20 s for the push gesture.
+- The alternate cast and death animation are retained in the source FBX. This pass prepares assets for the character and skill Blueprints.

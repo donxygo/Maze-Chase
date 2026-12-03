@@ -585,3 +585,9 @@ UE5 的 `.uasset` / `.umap` 为二进制文件，无法自动文本合并。并�
 - 技能在起手、胶囊体扫掠完成和停止时更新表现。拖尾按实际路程生成，每段各自按寿命清理。撞墙时前缘风刃立即结束，剩余碎风从实际停止位置向身后消散。
 - 风刃在冲出的约 0.1 秒内迎来亮度和高度峰值。细分网格让材质能把两翼从地面掀起。亮边回落时，两条拖尾以不同节奏抬升、分开并撕成短段。
 - 风狐掠影在突进第一拍展开折纸狐首。错高的尖耳和瓷白亮边形成剪影，三片亮屑在起步时飞散。狐首从中线分开后接入一高一低的风带，时序继续由同一套材质时间参数驱动。
+
+### 5.8 角色 03 — 曜金日晷圣使素材导入
+
+- 角色模型和 66 骨骼的骨架按厘米导入 `Content/Maze/Characters/03_AstrolabeHerald/Meshes/`。`MI_Herald_LC` 将 Meshy 底色贴图接入共享的 Ligne Claire 材质。
+- 导入待机 Idle_9、步行 Walking、跑步 Running、前倾冲刺 Lean_Forward_Sprint_inplace、跳跃 Regular_Jump、下蹲移动 Cautious_Crouch_Walk_Forward_inplace 和主施法 mage_soell_cast_3。主施法生成 `AS_Herald_SolarCast` 与 `AM_Herald_SolarCast`，总长约 0.667 秒，源动作第 31 帧对应 0.20 秒的推掌。
+- 备用施法与倒地动作保存在原始 FBX 中。这轮交付供角色蓝图与技能蓝图使用的素材。
