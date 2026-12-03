@@ -592,7 +592,7 @@ UE5 的 `.uasset` / `.umap` 为二进制文件，无法自动文本合并。并�
 - 导入待机 Idle_9、步行 Walking、跑步 Running、前倾冲刺 Lean_Forward_Sprint_inplace、跳跃 Regular_Jump、下蹲移动 Cautious_Crouch_Walk_Forward_inplace 和主施法 mage_soell_cast_3。主施法生成 `AS_Herald_SolarCast` 与 `AM_Herald_SolarCast`，总长约 0.667 秒，源动作第 31 帧对应 0.20 秒的推掌。
 - 备用施法与倒地动作保存在原始 FBX 中。这轮交付供角色蓝图与技能蓝图使用的素材。
 - `BP_Warden_AstrolabeHerald` 使用 `ABP_AstrolabeHerald` 和 `BS_Herald_Locomotion` 接入基础移动。日耀光束播放施法蒙太奇，前摇 0.20 秒，冷却 1.15 秒。基础射程 560 cm，由 WorldStatic 射线截断，基础命中半径为 55 cm。候选目标沿实际射程扫掠，再由共享遮挡与追猎规则结算。
-- 分支试玩阵容为玩家圣使、二号灵狐、三四号盘羊。`SpawnOrPlaceAtTag` 的两条角色类查找路径都读取实际槽号。
+- 圣使首次可试玩时的分支阵容为玩家圣使、二号灵狐、三四号盘羊。`SpawnOrPlaceAtTag` 的两条角色类查找路径都读取实际槽号。
 
 ### 5.9 参赛角色模型显示比例
 
@@ -602,3 +602,9 @@ UE5 的 `.uasset` / `.umap` 为二进制文件，无法自动文本合并。并�
 
 - `BP_VFX_HeraldSolarMark` 和 `M_VFX_HeraldSolar` 位于 `Content/Maze/Characters/03_AstrolabeHerald/VFX/`。技能启动 0.20 秒前摇时生成收拢的日晷。WorldStatic 检测完成后，在判定目标前把最终起点、终点和墙面法线交给视觉函数。交叉光束平面、贴地余光与沿墙面法线朝通道散开的碎片共用定时自发光材质。特效使用无碰撞网格并自动销毁。
 - 两个技能都读取当前六级 `BPC_GrowthProgress` 曲线 `1.00 / 1.12 / 1.28 / 1.50 / 1.80 / 2.20`。灵狐突进距离为 `min(380 × GrowthScale, 700)` cm，扫掠半径为 `min(70 × GrowthScale, 130)` cm，拖尾跟随实际经过的路线。圣使基础射程为 `560 × GrowthScale` cm，扫掠半径为 `55 × sqrt(GrowthScale)` cm。光束长度使用墙体截断后的实际射程，蓄光日晷随 `sqrt(GrowthScale)` 放大。
+
+### 5.11 角色 04 — 烟熏紫圆盘笠机关师可试玩
+
+- 机关师资产位于 `Content/Maze/Characters/04_DiscArchitect/`。独立的 36 骨骼骨架用于待机、步行、跑步、冲刺、跳跃、蹲走和 0.60 秒施法蒙太奇。施法截取 `Right_Hand_Sword_Slash` 的第一段扫手；备用步行和倒地动作保留在源 FBX。
+- `BP_Warden_DiscArchitect` 继承通用移动，模型比例为 1.2×。`BPC_Skill_HourglassRift` 将鼠标落点限制在 `520 × GrowthScale` cm 内，投影到适合通行高度的地面，0.35 秒后在 `155 × GrowthScale` cm 半径内按通用追猎和野怪规则结算，冷却 1.15 秒。引爆时锁定当前猎物，避免同一次爆炸在猎物重连后连续淘汰新目标。当前交付施法动作和玩法判定，沙漏符阵特效在后续接入。
+- `BP_MazeGameMode` 的当前试玩阵容为一号玩家机关师，二号灵狐，三号圣使，四号盘羊。

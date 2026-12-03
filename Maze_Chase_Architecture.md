@@ -425,7 +425,7 @@ Do **not** delete, rename, or alter the Tags/settings of these logical Actors du
 - The seven imported clips are Idle_9, Walking, Running, Lean_Forward_Sprint_inplace, Regular_Jump, Cautious_Crouch_Walk_Forward_inplace, and mage_soell_cast_3. The cast is retimed into `AS_Herald_SolarCast` and `AM_Herald_SolarCast` (0.667 s), with source frame 31 at 0.20 s for the push gesture.
 - The alternate cast and death animation are retained in the source FBX. This pass prepares assets for the character and skill Blueprints.
 - `BP_Warden_AstrolabeHerald` uses `ABP_AstrolabeHerald` and `BS_Herald_Locomotion` for standard movement. The Solar Beam component plays the cast montage and releases after 0.20 s with a 1.15 s cooldown. A WorldStatic line trace clips a base 560 cm beam to the first blocker. A sphere sweep with a base radius of 55 cm gathers pawns, and the shared chase rules and line-of-sight check resolve valid hits.
-- The branch preview uses Herald for the player, WindFox for slot 2, and Ram Colossus for slots 3 and 4. Both class lookups in `SpawnOrPlaceAtTag` now read the actual slot index.
+- At the Herald milestone, the branch preview used Herald for the player, WindFox for slot 2, and Ram Colossus for slots 3 and 4. Both class lookups in `SpawnOrPlaceAtTag` now read the actual slot index.
 
 ### 5.9 Warden model scale
 
@@ -435,3 +435,9 @@ Do **not** delete, rename, or alter the Tags/settings of these logical Actors du
 
 - `BP_VFX_HeraldSolarMark` and `M_VFX_HeraldSolar` live under `Content/Maze/Characters/03_AstrolabeHerald/VFX/`. The component cues the collapsing astrolabe when it starts the 0.20 s timer. After the WorldStatic trace it passes the final endpoints and wall normal to the visual graph before resolving targets. Two crossed beam planes, a ground afterglow, and a wall-normal fan use the same timed emissive material. All effect actors have finite lifetimes and their meshes use `NoCollision`.
 - Both skills use the current six-level `BPC_GrowthProgress` scale of `1.00 / 1.12 / 1.28 / 1.50 / 1.80 / 2.20`. Wind Dash distance and sweep radius are `min(380 × GrowthScale, 700)` and `min(70 × GrowthScale, 130)` cm. Its trail records resolved movement. Solar Beam range and sweep radius are `560 × GrowthScale` and `55 × sqrt(GrowthScale)` cm. The material spans the resolved range; the charge astrolabe scales by `sqrt(GrowthScale)`.
+
+### 5.11 Character 04 — Disc Architect playable
+
+- The Disc Architect assets live under `Content/Maze/Characters/04_DiscArchitect/`. The 36-bone skeleton drives idle, walk, run, sprint, jump, crouch walk and a 0.60 s cast derived from the first sweep of `Right_Hand_Sword_Slash`. The source FBX retains the alternate walk and death clip.
+- `BP_Warden_DiscArchitect` inherits shared character movement at the 1.2× mesh scale. `BPC_Skill_HourglassRift` clamps cursor placement to `520 × GrowthScale` cm, projects onto walkable-height ground, then resolves the existing ring and prey rules after 0.35 s in a disk of radius `155 × GrowthScale` cm. Cooldown is 1.15 s. The player target is captured at detonation, so that one blast can also resolve prey without chaining through reassigned player targets. This implementation ships the cast animation and gameplay; Rift visuals are deferred.
+- `BP_MazeGameMode` uses the Disc Architect for the player, WindFox for slot 2, Astrolabe Herald for slot 3, and Ram Colossus for slot 4.
