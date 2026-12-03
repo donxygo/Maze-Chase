@@ -554,3 +554,23 @@ UE5 的 `.uasset` / `.umap` 为二进制文件，无法自动文本合并。并�
 3. 采用 **短周期小步合入**：每完成一个可独立验收的小里程碑（建议每 2–3 天）即提交 PR 合入 `main`；合入前务必先同步最新 `main`，在 UE 5.8 编辑器中打开 `L_Maze` 试玩一局并确认修改过的蓝图均 **0 Error / 0 Warning**。
 4. 切勿在编辑器仍打开并锁定资产时强制切换 Git 分支，避免 `.uasset` 损坏或缓存不同步。
 
+### 5.6 份 3 实现记录——冥界风格场景
+
+- **状态**：当前可试玩的 `L_Maze` 美术版本为冥河王座厅，使用 UE 5.8.4 在 `feat/scene-art` 上制作。
+- **已确认需求**：按已讨论的希腊冥界概念美化现有迷宫，并在 Camera/Gameplay 等既有分类旁单独管理新增美术。
+- **资产路径**：`Content/Maze/Environment/Underworld/{Meshes,Materials,Textures,Blueprints}/`；原始贴图位于 `SourceArt/Environment/Underworld/T_UnderworldStone.png`。
+- **关卡大纲根目录**：`Maze/StylizedEnvironment/`。内部包括 `Architecture/{WallBacking,StoneCourses,Coping,GoldInlay,Pilasters,Friezes}`、`Floor`、`FloorDetails`、`Altar`、`Traversal/{JumpHurdles,CrouchGates}`、`Perimeter/{Foundation,Columns,Banners,GuardianReliefs}`、`Props/Braziers`、`Lighting`、`Atmosphere/{DistantColumns,RockSilhouettes}`。
+- **已实现表现**：错缝砌石、倒角压顶、青铜/金色折线镶边、不同长度的大石板、暗红祭坛、暖铜色跳跃障碍、铜绿下蹲门框、外侧立柱、缺口布幔、守护者浮雕、四处带摆动与明暗变化的灵火火盆及周边深渊。第二轮加入破损压顶、壁柱和浮雕，淡化地板接缝，以暖光突出分层祭坛和召唤印，并补上外墙下方的层叠地基。
+- **复用资源**：9 个静态模型、3 个参数化母材质、24 个材质实例、1 张贴图、`BP_UnderworldInstances`。该表现 Actor 通过 `VisualInstances` 实例网格组件组织模型，没有玩法事件逻辑。1,609 个模型实例归为 68 组，另有 8 盏点光源，共 76 个美术 Actor。
+- **受保护玩法边界**：原有 201 个 Actor 的变换、Tag、文件夹路径、模型引用和碰撞模式均保留。`Maze/Geometry` 下原模型关闭显示，但继续承担原碰撞；新增美术无碰撞且不参与导航。跳跃障碍维持 80 cm，下蹲净空维持 140 cm。相机、出生锚点、出怪开口、追猎规则、输入、角色、AI 与全局配置未改。隐藏两个原型出生点文字；仅按美术效果调整既有太阳/环境光颜色与强度，不移动灯光 Actor。
+- **贴图来源**：使用内置 ImageGen 工具生成。最终提示要点：无缝中性蓝灰/紫灰手绘石材底色，大块笔触矿物色差、少量细裂缝、均匀照明，不含砖缝、图案、透视或文字。各类材质通过参数为同一源贴图着色；概念图没有作为背景贴进游戏。
+- **初版验收结果**：保存并重新载入后 76 个美术 Actor、1,609 个实例完整保留；原 Actor 对照未发现变换/Tag/文件夹/模型/碰撞变化；四个出生点均能投射至导航，四组相邻追猎槽位之间的普通走廊路径均完整。PIE 采样确认三名 AI 移动、野怪出笼与移动、存活人数从 4 人降至唯一胜者，采样期间无导航 building/locked 状态。已按原固定相机构图检查实际引擎渲染。
+- **已知限制**：原有 `BP_MazeAIController` 淘汰切换时读取空目标的错误仍待单独修复；本次美术修改未处理该玩法问题。尚未验证独立打包，也不作帧率保证。
+- **细节补充**：`Maze/StylizedEnvironment/SetDressing/{AltarApron,AltarVessels,PassageInlays,PerimeterSupports}` 复用现有石材、暗红石材和青铜资产。此轮在 12 个 Actor 内加入 87 个装饰实例，场景合计 80 组模型、1,696 个实例及 8 盏点光源。
+- **水仙花平原风格**：`Maze/StylizedEnvironment/Asphodel/{LavaLake,LeftBank,RightBank,FrontShore}` 收纳流动自发光熔岩、断层岩台、碎石堆、残柱、陶器供品和两侧的四座新火盆。新增 215 个模型实例，分为 47 组，并配有四盏新点光源。`Content/Maze/Environment/Asphodel/Materials/` 的材质覆盖使用玄武岩与灰褐铺石配色，复用 Underworld 的模型及母材质。熔岩和其他装饰模型均关闭碰撞及导航影响。
+- **冥河王座厅风格**：`Maze/StylizedEnvironment/ThroneRoom/` 下包含青绿墙裙、青铜镶边、角柱、风格化河面、两侧装饰和祭坛照明。此轮覆盖现有美术外壳的配色，并隐藏旧熔岩与火山装饰，地形继续使用原有碰撞几何。初版新增 72 组模型和 6 盏点光源。外缘整理后，河面、深渊背景和外侧彩色补光均已隐藏，迷宫由两座贴墙火盆石台和下移的四根角柱收边。`ThroneRoom/Background/` 补充下沉石基、后部岩壁和两侧碎石。背景复用已有模型，关闭碰撞及导航影响。
+- **建筑细化**：`ThroneRoom/ArchitecturalDetails/` 中的 `FrontWall` 收纳前墙檐口、壁柱和圆形浮雕，`Landmarks` 收纳断柱门框、双火盆、陶瓮壁龛和浮雕柱，`Altar` 收纳祭坛浮雕、供品基座及地面镶边。新增装饰复用现有模型和材质，并关闭碰撞及导航影响。
+- **铺地与遗迹打磨**：`ThroneRoom/Finishing/` 按 `FloorZones`、`SideRuins`、`Wear` 和 `AccentLighting` 整理四区铺地、半拱门与倒柱、阶梯柱廊、碎石陶片和四盏暖色补光。装饰复用项目既有资产，关闭碰撞及导航影响。
+- **第三方资产署名**：Stay Retro，[Ancient Greek Throne Room – Stylized 3D Environment Pack 免费试用包](https://stay-retro.itch.io/ancient-greek-throne-room-stylized-3d-environment-pack)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。使用了挂旗、闭合宝箱和 Trim Sheet 3 贴图。模型在关卡中重新摆放和缩放，贴图用于新建的 Unreal 材质。其余网格复用项目既有资源。
+- **Editor 检查方法**：打开 `L_Maze`，展开 `Maze/StylizedEnvironment`，等待导航完成后 Play。通过 `VisualInstances` 编辑归组美术。不得删除隐藏的原碰撞几何；以后调整布局时须同步移动碰撞与美术实例。
+

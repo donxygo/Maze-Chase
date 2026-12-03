@@ -299,3 +299,25 @@ git status
 
 - **ASCII English Only, No Spaces**: Never use non-ASCII characters or spaces in UE5 asset/folder names to prevent broken references or packaging failures across machines.
 - **Import Only What You Use**: Curate external 3D/marketplace packs locally first; never commit raw dump packs, test maps, screenshots, or scratch scripts into the repo.
+
+---
+
+## 8. Underworld Environment Art (Lane 3)
+
+The playable scene-art version of `L_Maze` is the sandstone Throne Room. After checking out the scene-art changes, run `git lfs pull` to download the map and its assets. In **UE 5.8.4**, open `/Game/Maze/Maps/L_Maze`, wait for navigation generation to finish, then use **Play in Editor**.
+
+- **World Outliner**: `Maze/StylizedEnvironment/`, alongside the existing `Camera`, `Gameplay`, `Geometry`, `Lighting`, and `Navigation` folders. Subfolders separate `Architecture`, `Floor`, `FloorDetails`, `Altar`, `Traversal`, `Perimeter`, `Props`, `Lighting`, and `Atmosphere`.
+- **Content Browser**: `Content/Maze/Environment/Underworld/` contains `Meshes`, `Materials`, `Textures`, and `Blueprints`. `BP_UnderworldInstances` is a presentation-only Actor for grouped mesh instances; it has no gameplay logic.
+- **Editable texture source**: `SourceArt/Environment/Underworld/T_UnderworldStone.png` is the single source image used by `T_UnderworldStone`.
+- **Collision ownership**: original geometry stays in `Maze/Geometry/`, with its mesh rendering disabled. Its collision remains active. All new decorative mesh components have **No Collision** and **Can Ever Affect Navigation = false**. When moving a wall later, update both its original collision geometry and its visual instances.
+- **Editing grouped instances**: select a `UW_*` Actor, then its `VisualInstances` component. Edit the instance transforms or its material override. Material instances control stone tint, roughness, metallic response, and glow; `MI_UW_SoulFlame` and `MI_UW_FlameCore` use a pulsing emissive material.
+
+The second art pass uses larger pavers, chipped masonry, carved friezes, an amber-lit summoning seal, and a stepped foundation. Its 68 mesh groups and 8 lights are organized in the Outliner. The original 201 Actors retain their transforms, tags, folders, meshes, and collision settings; the two prototype spawn text labels are hidden. Existing `Arena_Sun` and `Arena_Ambient` light colors/intensities are adjusted for the art pass.
+
+The set-dressing pass adds oxblood ritual vessels, an inlaid stone apron, two passage inlays, and stepped supports under the front perimeter. Find the four groups of details under `Maze/StylizedEnvironment/SetDressing/`.
+
+The earlier Asphodel study used charcoal basalt, ash pavers, copper accents, and an animated lava lake. Its art is retained in the map with visibility disabled. In the Outliner, `Maze/StylizedEnvironment/Asphodel/` contains the lava surface, front shoreline, and the left and right banks as seen from the game camera. Each bank has three rock shelves with rubble, ruined columns, and offerings. Four new braziers light selected shelves. The shared Asphodel materials are in `Content/Maze/Environment/Asphodel/Materials/`.
+
+The current Throne Room pass uses sandstone, jade wall bands, bronze inlays, and braziers. A recessed charcoal foundation, low rear rock silhouettes, and rubble around the two edge torches frame the arena. Find the architecture, floor inlays, altar, and edge props under `Maze/StylizedEnvironment/ThroneRoom/`. The `ArchitecturalDetails/` folder holds the front stonework, the four quadrant landmarks, and the altar relief and inlays. The `Finishing/` folder holds four paving patches, the side ruins, surface wear, and warm accent lights. See Section 5.6 of the architecture notes for imported asset credit.
+
+Current Throne Room verification: the map was saved and reloaded, all four ordinary-corridor routes between consecutive spawn points were valid, and all three AI moved during a 14-second PIE sample with no navigation-building lock. The previously observed AI `Accessed None` errors during elimination remain a separate gameplay issue. A standalone packaged build has not been validated. See architecture Section 5.6 for the implementation record.

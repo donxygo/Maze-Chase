@@ -298,3 +298,25 @@ git status
 
 - **全英文、无空格、无中文路径**：UE5 资产与文件夹命名严禁包含中文字符或空格，防止跨机引用损坏或打包失败。
 - **按需导入、拒绝整包垃圾**：外部 3D 生成资产（如 FBX/GLB）或商城素材包先在本地整理筛选，只将实际用到的模型、贴图与动画导入对应工作目录；不要把临时截图、测试关卡或 `.py` 脚本提交到仓库。
+
+---
+
+## 8. 冥界场景美术（份 3）
+
+当前可试玩的 `L_Maze` 美术版本为砂岩冥河王座厅。检出场景美术变更后，运行 `git lfs pull` 下载地图及资产。使用 **UE 5.8.4** 打开 `/Game/Maze/Maps/L_Maze`，等待导航生成完成后，通过 **Play in Editor** 试玩。
+
+- **关卡大纲**：新增 `Maze/StylizedEnvironment/`，与既有 `Camera`、`Gameplay`、`Geometry`、`Lighting`、`Navigation` 并列。内部按 `Architecture`（石墙与压顶）、`Floor`、`FloorDetails`、`Altar`、`Traversal`（跳跃/下蹲）、`Perimeter`、`Props`、`Lighting`、`Atmosphere` 分类。
+- **内容浏览器**：新增 `Content/Maze/Environment/Underworld/`，分为 `Meshes`、`Materials`、`Textures`、`Blueprints`。`BP_UnderworldInstances` 仅用于归组显示模型实例，没有玩法逻辑。
+- **可编辑贴图源文件**：`SourceArt/Environment/Underworld/T_UnderworldStone.png`，对应导入后的 `T_UnderworldStone`。
+- **碰撞归属**：原有几何仍保留在 `Maze/Geometry/`，仅关闭模型显示，继续承担原本的碰撞。全部新增装饰模型均为 **No Collision**，且 **Can Ever Affect Navigation = false**。后续移动墙体时，需要同步移动原碰撞几何与对应的美术实例。
+- **编辑归组实例**：选择 `UW_*` Actor，再选择其 `VisualInstances` 组件，可调整实例变换与材质覆盖。材质实例用于调整石材颜色、粗糙度、金属感和微光；`MI_UW_SoulFlame`、`MI_UW_FlameCore` 使用缓慢明暗变化的自发光材质。
+
+第二轮美术采用更大的石板、破损墙石和浮雕，将暖色照明集中在召唤祭坛，并补上深渊一侧的分层地基。68 组模型与 8 盏灯光继续按关卡大纲分类管理。原有 201 个 Actor 的变换、Tag、文件夹、模型和碰撞配置保持不变，两个原型出生点文字标签隐藏。既有 `Arena_Sun`、`Arena_Ambient` 的光色/强度按美术效果调整。
+
+细节补充加入暗红祭器、祭坛前的铜色地砖镶边、两处通道镶边，以及前侧外墙下方的阶梯式支墩。可在关卡大纲的 `Maze/StylizedEnvironment/SetDressing/` 中编辑这四类装饰。
+
+早期的水仙花平原方案使用炭黑玄武岩、灰褐石板、铜饰和流动熔岩。相关美术保留在关卡内，当前已隐藏。关卡大纲的 `Maze/StylizedEnvironment/Asphodel/` 包含熔岩湖、前侧岩岸和游戏镜头中的左右岩岸。两侧各有三座岩台，配有碎石、断柱和供器，四座新火盆分布在岩台上。共用材质位于 `Content/Maze/Environment/Asphodel/Materials/`。
+
+当前的冥河王座厅风格使用砂岩、青绿墙裙、青铜镶边和火盆。迷宫由下沉的炭灰色地基、后方低矮的岩壁，以及两侧火盆石台旁的碎石收边。建筑装饰、地砖镶边、祭坛和边缘道具位于 `Maze/StylizedEnvironment/ThroneRoom/`。`ArchitecturalDetails/` 收纳前墙石饰、四个区域地标、祭坛浮雕和地面镶边。`Finishing/` 收纳四区铺地、两侧建筑残迹、磨损装饰和暖色补光。第三方资产署名见架构文档第 5.6 节。
+
+当前王座厅版本已保存并重新载入关卡。四组相邻出生点之间的普通走廊寻路全部通过。14 秒的 PIE 采样中，三名 AI 均有移动，没有出现导航 building/locked 状态。此前发现的 AI 淘汰切换 `Accessed None` 属于另一项玩法问题，尚未修改。尚未验证独立打包版本。详细记录见架构文档第 5.6 节。
