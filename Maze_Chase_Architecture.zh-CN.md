@@ -606,5 +606,10 @@ UE5 的 `.uasset` / `.umap` 为二进制文件，无法自动文本合并。并�
 ### 5.11 角色 04 — 烟熏紫圆盘笠机关师可试玩
 
 - 机关师资产位于 `Content/Maze/Characters/04_DiscArchitect/`。独立的 36 骨骼骨架用于待机、步行、跑步、冲刺、跳跃、蹲走和 0.60 秒施法蒙太奇。施法截取 `Right_Hand_Sword_Slash` 的第一段扫手；备用步行和倒地动作保留在源 FBX。
-- `BP_Warden_DiscArchitect` 继承通用移动，模型比例为 1.2×。`BPC_Skill_HourglassRift` 将鼠标落点限制在 `520 × GrowthScale` cm 内，投影到适合通行高度的地面，0.35 秒后在 `155 × GrowthScale` cm 半径内按通用追猎和野怪规则结算，冷却 1.15 秒。引爆时锁定当前猎物，避免同一次爆炸在猎物重连后连续淘汰新目标。当前交付施法动作和玩法判定，沙漏符阵特效在后续接入。
+- `BP_Warden_DiscArchitect` 继承通用移动，模型比例为 1.2×。`BPC_Skill_HourglassRift` 将鼠标落点限制在 `520 × GrowthScale` cm 内，投影到适合通行高度的地面，0.35 秒后在 `155 × GrowthScale` cm 半径内按通用追猎和野怪规则结算，冷却 1.15 秒。引爆时锁定当前猎物，避免同一次爆炸在猎物重连后连续淘汰新目标。施法动作和玩法判定独立于特效 Actor。
 - `BP_MazeGameMode` 的当前试玩阵容为一号玩家机关师，二号灵狐，三号圣使，四号盘羊。
+
+### 5.12 沙漏符阵特效
+
+- `BP_VFX_ArchitectRiftMark` 和 `M_VFX_ArchitectRift` 位于 `Content/Maze/Characters/04_DiscArchitect/VFX/`。施法成功后在 `LastRiftPoint` 生成紫色外圈、向内收拢的沙漏和逐段熄灭的金色刻度。预警时长读取 0.35 秒引爆定时，外圈边沿对应本次 `LastRiftRadius`。
+- `DetonateHourglassRift` 确认施法者存活后，在结算时点触发地面坍缩、向外飞散的碎片和交叉光柱。材质绘制时间变化，特效 Actor 使用无碰撞网格并在淡出后自动销毁。

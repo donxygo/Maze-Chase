@@ -439,5 +439,10 @@ Do **not** delete, rename, or alter the Tags/settings of these logical Actors du
 ### 5.11 Character 04 — Disc Architect playable
 
 - The Disc Architect assets live under `Content/Maze/Characters/04_DiscArchitect/`. The 36-bone skeleton drives idle, walk, run, sprint, jump, crouch walk and a 0.60 s cast derived from the first sweep of `Right_Hand_Sword_Slash`. The source FBX retains the alternate walk and death clip.
-- `BP_Warden_DiscArchitect` inherits shared character movement at the 1.2× mesh scale. `BPC_Skill_HourglassRift` clamps cursor placement to `520 × GrowthScale` cm, projects onto walkable-height ground, then resolves the existing ring and prey rules after 0.35 s in a disk of radius `155 × GrowthScale` cm. Cooldown is 1.15 s. The player target is captured at detonation, so that one blast can also resolve prey without chaining through reassigned player targets. This implementation ships the cast animation and gameplay; Rift visuals are deferred.
+- `BP_Warden_DiscArchitect` inherits shared character movement at the 1.2× mesh scale. `BPC_Skill_HourglassRift` clamps cursor placement to `520 × GrowthScale` cm, projects onto walkable-height ground, then resolves the existing ring and prey rules after 0.35 s in a disk of radius `155 × GrowthScale` cm. Cooldown is 1.15 s. The player target is captured at detonation, so that one blast can also resolve prey without chaining through reassigned player targets. The cast animation and damage resolve independently of the visual actors.
 - `BP_MazeGameMode` uses the Disc Architect for the player, WindFox for slot 2, Astrolabe Herald for slot 3, and Ram Colossus for slot 4.
+
+### 5.12 Hourglass Rift visuals
+
+- `BP_VFX_ArchitectRiftMark` and `M_VFX_ArchitectRift` live under `Content/Maze/Characters/04_DiscArchitect/VFX/`. An accepted cast starts the fixed-radius violet warning ring, contracting hourglass and brass countdown at `LastRiftPoint`. The material uses the configured 0.35 s timer as its warning duration. Its outer edge matches `LastRiftRadius` at each level.
+- The living-caster branch in `DetonateHourglassRift` cues the collapsing ground marks, outward shards and crossed pillar when it resolves the blast. The material owns the phase curves. The visual actors use no collision and expire after their marks have faded.
