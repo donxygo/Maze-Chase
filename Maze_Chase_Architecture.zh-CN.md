@@ -626,3 +626,9 @@ UE5 的 `.uasset` / `.umap` 为二进制文件，无法自动文本合并。并�
 - 整合分支以 `test/project-tuning` 为基础。`BP_MazeHUD` 沿用四角色选人、冲刺能量条和继承技能提示。
 - 等级卡片将 UI 分支的左下角布局、金色经验文本和进度条适配到当前 HUD。每次绘制从当前操控角色的 `BPC_GrowthProgress::GetGrowthState` 读取等级、经验、下一级阈值及满级状态。
 - 循环配乐 `BGM_MazePulse` 来自 UI PR #3（提交 `4a6e789`）。HUD 在开局启动一次，在销毁时停止。重开回到选人，下一局重新启动一份配乐。
+
+### 5.15 追猎条与底部 HUD
+
+- `Content/Maze/UI/WBP_MazeChaseStrip.uasset` 复用 UI 分支原版 `ChaseStrip` 的设计器控件，显示剩余人数和追猎顺序。`BP_MazeHUD` 在开局时创建控件，从环形管理组件读取当前参与者编号，在 HUD 销毁时移除控件。
+- 三人或四人时，在末尾重复当前顺序的首位编号，体现追猎闭环。两人时使用双向箭头表示互相追猎。
+- 能量条和继承的右键技能共用一张卡片，位于左下经验卡右侧。两张卡片同高并按相同比例随视口缩放。HUD 从当前操控角色的 `BPC_SprintEnergy` 和 `BPC_SkillInheritance` 读取状态。

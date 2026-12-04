@@ -459,3 +459,9 @@ Do **not** delete, rename, or alter the Tags/settings of these logical Actors du
 - The integration branch starts from `test/project-tuning`. `BP_MazeHUD` retains character selection, the sprint energy bar, and inherited-skill feedback.
 - The growth card adapts the UI branch's lower-left layout, brass XP accents, and progress bar to the current HUD. It reads `BPC_GrowthProgress::GetGrowthState` from the possessed character each time it draws. Level, XP, the next threshold and the max-level indicator therefore belong to the current pick.
 - `BGM_MazePulse` comes from UI PR #3 (commit `4a6e789`). The HUD starts one instance when the match begins and stops it when the HUD ends. An arena restart returns to selection, and the next match creates a fresh instance.
+
+### 5.15 Chase strip and lower HUD
+
+- `Content/Maze/UI/WBP_MazeChaseStrip.uasset` reuses the UI branch's original `ChaseStrip` designer hierarchy. It displays the remaining count and chase order. `BP_MazeHUD` creates it when a match starts, supplies the current participant IDs from the ring manager, and removes it when the HUD ends.
+- With three or four participants, the order repeats the first surviving ID to show the closing link. With two, the double arrow represents the mutual chase.
+- The energy meter and inherited right-click skill share a card to the right of the lower-left growth card. Both cards use the same height and viewport scaling. The HUD reads energy and inherited-skill state from `BPC_SprintEnergy` and `BPC_SkillInheritance` on the controlled character.
