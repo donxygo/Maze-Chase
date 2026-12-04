@@ -215,6 +215,12 @@ Each lane can plug directly into the frozen core without editing shared base Blu
   - Trigger attack (works seamlessly for any future character subclass): `GetComponentByClass(BPC_UnifiedAttack) -> RequestAttackAtLocation(TargetLocation)`.
 - When replacing `BP_MazePrey` visuals/animations, keep the capsule radius around **`22 cm`** with solid **`Pawn` Block** collision so preys can be cornered without clogging `140 cm` corridors.
 
+#### Implemented on `feat/ai-prey`
+
+- `BP_MazePrey` cycles through three spirit meshes on release. `BP_PreyAIController` spreads prey across the four nest exits, keeps reachable wandering goals, and tries to continue in the same direction after arrival. A nearby participant interrupts wandering and triggers fleeing. The existing prey manager still handles releases and respawns.
+- `BP_MazeAIController` rotates Blinky, Pinky, and Clyde across the AI slots between matches. Opponents weigh pellet detours and nearby prey against pursuit, with evasion taking priority. Early pellet route choices favor comparable routes that avoid another opponent's planned corridor.
+- In `L_Maze`, opponents can use both crouch gates and both golden jump hurdles for assigned-target pursuit or evasion. They consider shortcuts when these offer a meaningful pursuit saving or a safer escape. Pellet collection and prey hunting use regular corridors.
+
 ### Lane 3 (Environment Art): `L_Maze.umap` Protected Logical Anchors
 Decouple visuals from collision (**disable complex collision on decorative meshes and keep clean blocking volumes**). **NEVER delete, rename, or alter the Tags of these logical Actors**:
 
