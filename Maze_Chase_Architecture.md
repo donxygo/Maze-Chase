@@ -64,7 +64,7 @@
 - **AI Driving, Stats & Navigation Boundaries**:
   - Lightweight `ReceiveTick` throttled (`0.15 s`) controller (`BP_MazeAIController`) using `NavMesh` `MoveTo`; all 3 AI share one controller and differentiate Blinky / Pinky / Clyde targeting by `ParticipantId`.
   - **Stat Parity**: AI shares identical base/sprint speeds (`420 / 700 cm/s`) and the exact same attack component as the player.
-  - **Navigation Scope**: AI currently navigates **regular `L_Maze` corridors only** via NavMesh (does not jump hurdles or duck under beams); the player can exploit jump/crouch shortcuts.
+  - **Navigation Scope**: AI can use both crouch gates and both jump hurdles in `L_Maze` during pursuit or evasion. Pellet and prey routes use regular corridors. See §5.16.
 - **Target Indicators**: Dual-layer lightweight cues — top-center HUD live alive chase ring bar + ground-level glowing rings under the player's current target (bright green inner) and hunter (alert red outer).
 - **Second Core Drive (Module 6 Implemented — Fleeing Prey & Escalating Growth)**:
   - Upgrades gameplay into a **Dual-Drive Loop ("Farm Fleeing Preys to Grow + Cyclic Elimination")**: passive, non-attacking preys stream staggered out of the Center Red Pen (`Arena_ChaserSpawn`), roam corridors (`200 cm/s`), and flee nearby participants (`320 cm/s`), unifying farming and PvP/PvAI under the same "chase + positioning + active attack" verb.
@@ -77,7 +77,7 @@ The following items remain TBD for future lanes/iterations and are not pre-autho
 
 - Feel & balance tuning during PIE playtesting: attack sphere radius, AI evade trigger/safe hysteresis distances, Pinky look-ahead distance, Clyde scatter threshold/corner, AI sprint timing, prey count/speeds/respawn cooldown, and XP curve numbers.
 - Stamina system (currently unauthorized).
-- Future production content (now split across the 4 parallel lanes in Section 5): 4 differentiated characters & custom skills (`BPC_PrimarySkillBase` subclasses), smarter AI farming/chase decision-making & optional `NavLinkProxy` shortcuts, stylized environment art & lighting pass, production UMG menus/HUD & full audio/VFX polish, optional `bShuffleRing` enablement, and dynamic obstacles.
+- Future production content (now split across the 4 parallel lanes in Section 5): 4 differentiated characters & custom skills (`BPC_PrimarySkillBase` subclasses), stylized environment art & lighting pass, production UMG menus/HUD & full audio/VFX polish, optional `bShuffleRing` enablement, and dynamic obstacles.
 
 ---
 
@@ -465,3 +465,8 @@ Do **not** delete, rename, or alter the Tags/settings of these logical Actors du
 - `Content/Maze/UI/WBP_MazeChaseStrip.uasset` reuses the UI branch's original `ChaseStrip` designer hierarchy. It displays the remaining count and chase order. `BP_MazeHUD` creates it when a match starts, supplies the current participant IDs from the ring manager, and removes it when the HUD ends.
 - With three or four participants, the order repeats the first surviving ID to show the closing link. With two, the double arrow represents the mutual chase.
 - The energy meter and inherited right-click skill share a card to the right of the lower-left growth card. Both cards use the same height and viewport scaling. The HUD reads energy and inherited-skill state from `BPC_SprintEnergy` and `BPC_SkillInheritance` on the controlled character.
+
+### 5.16 Opponent AI and spirit prey integration
+
+- `Content/Maze/AI/BP_MazeAIController.uasset` uses the version from AI PR #5 (`7db00be`). The controller rotates AI personalities and weighs pursuit, evasion, pellet routes, and prey. Pursuit and evasion can use the two crouch gates and two jump hurdles in `L_Maze`.
+- `BP_PreyAIController` distributes prey across the four nest exits and handles wandering and fleeing. `BP_MazePrey` selects from the three spirit variants under `Content/Maze/Prey/`.
