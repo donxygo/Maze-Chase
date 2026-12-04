@@ -449,7 +449,7 @@ Do **not** delete, rename, or alter the Tags/settings of these logical Actors du
 
 ### 5.13 Project tuning branch
 
-- The four active jump clips run for about 1.0 s. Their poses use the physics jump for vertical travel, with only a small local pelvis compression. The original 500 cm/s jump velocity and gravity are shared as before.
+- The four active jump clips run for about 1.0 s. Their poses use the physics jump for vertical travel, with only a small local pelvis compression. The original 500 cm/s jump velocity and gravity are shared as before. Review each imported clip at the jump apex to verify the visible head-to-pelvis distance, foot clearance, and the return to idle after landing.
 - The Architect's `RiftDetonationDelay` sets the warning material and blast timer to 0.55 s. Rift range, radius and cooldown use the existing values.
 - Ram Slam impact is at 0.38 s. The charge warning and montage match that timing. The slam uses its existing overlap radius and accepts targets across walls. The ring still decides which player is the valid quarry.
 - Wind Dash grants attack protection for its movement window. The ring rejects player hits while the protection source is active. The dash clears it on finish, collision or interruption. The same component path covers a borrowed Wind Dash.
