@@ -446,3 +446,10 @@ Do **not** delete, rename, or alter the Tags/settings of these logical Actors du
 
 - `BP_VFX_ArchitectRiftMark` and `M_VFX_ArchitectRift` live under `Content/Maze/Characters/04_DiscArchitect/VFX/`. An accepted cast starts the fixed-radius violet warning ring, contracting hourglass and brass countdown at `LastRiftPoint`. The material uses the configured 0.35 s timer as its warning duration. Its outer edge matches `LastRiftRadius` at each level.
 - The living-caster branch in `DetonateHourglassRift` cues the collapsing ground marks, outward shards and crossed pillar when it resolves the blast. The material owns the phase curves. The visual actors use no collision and expire after their marks have faded.
+
+### 5.13 Project tuning branch
+
+- The four active jump clips run for about 1.0 s. Their poses use the physics jump for vertical travel, with only a small local pelvis compression. The original 500 cm/s jump velocity and gravity are shared as before.
+- The Architect's `RiftDetonationDelay` sets the warning material and blast timer to 0.55 s. Rift range, radius and cooldown use the existing values.
+- Ram Slam impact is at 0.38 s. The charge warning and montage match that timing. The slam uses its existing overlap radius and accepts targets across walls. The ring still decides which player is the valid quarry.
+- Wind Dash grants attack protection for its movement window. The ring rejects player hits while the protection source is active. The dash clears it on finish, collision or interruption. The same component path covers a borrowed Wind Dash.
