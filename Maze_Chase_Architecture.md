@@ -453,3 +453,9 @@ Do **not** delete, rename, or alter the Tags/settings of these logical Actors du
 - The Architect's `RiftDetonationDelay` sets the warning material and blast timer to 0.55 s. Rift range, radius and cooldown use the existing values.
 - Ram Slam impact is at 0.38 s. The charge warning and montage match that timing. The slam uses its existing overlap radius and accepts targets across walls. The ring still decides which player is the valid quarry.
 - Wind Dash grants attack protection for its movement window. The ring rejects player hits while the protection source is active. The dash clears it on finish, collision or interruption. The same component path covers a borrowed Wind Dash.
+
+### 5.14 UI/audio integration
+
+- The integration branch starts from `test/project-tuning`. `BP_MazeHUD` retains character selection, the sprint energy bar, and inherited-skill feedback.
+- The growth card adapts the UI branch's lower-left layout, brass XP accents, and progress bar to the current HUD. It reads `BPC_GrowthProgress::GetGrowthState` from the possessed character each time it draws. Level, XP, the next threshold and the max-level indicator therefore belong to the current pick.
+- `BGM_MazePulse` comes from UI PR #3 (commit `4a6e789`). The HUD starts one instance when the match begins and stops it when the HUD ends. An arena restart returns to selection, and the next match creates a fresh instance.
